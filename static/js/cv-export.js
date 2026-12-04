@@ -1,3 +1,5 @@
+import { restoreContactHref, restorePageContent } from "./page-content.js";
+
 (function () {
   var panel = document.querySelector("[data-cv-export]");
   var openButton = document.querySelector("[data-cv-export-open]");
@@ -216,6 +218,8 @@
 
   function addProfileLinks(bioClone) {
     bioClone.classList.toggle("cv-export-profile-links-visible", showProfileLinksCheckbox.checked);
+
+    bioClone.querySelectorAll("a[data-contact]").forEach(restoreContactHref);
 
     if (!showProfileLinksCheckbox.checked) {
       return;
@@ -737,6 +741,7 @@
       return response.text();
     }).then(function (html) {
       var parsed = new DOMParser().parseFromString(html, "text/html");
+      restorePageContent(parsed);
       var nextRoot = parsed.querySelector("[data-cv-export-document]");
       var nextBio = parsed.querySelector(".bio");
 

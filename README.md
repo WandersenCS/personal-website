@@ -20,15 +20,13 @@ npm --version
 
 ## Initial Setup
 
-After cloning the repository, install the Hugo module and npm dependencies:
+After cloning the repository, install the locked npm dependencies:
 
 ```powershell
-hugo mod get
-hugo mod npm pack
-npm install
+npm ci
 ```
 
-`hugo mod npm pack` generates Hugo module npm metadata used by the theme. Run it again after Hugo module changes.
+Hugo downloads the modules pinned in `go.mod` on the first build.
 
 ## Local Preview
 

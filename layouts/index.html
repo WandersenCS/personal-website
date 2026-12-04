@@ -3,7 +3,8 @@
     <div class="cv-page__content">
       <h1>{{ .Title | markdownify }}</h1>
       {{ with .Content }}
-        <div>{{ . }}</div>
+        {{ $content := resources.FromString (printf "cv/%s.html" $.Language.Lang) . | minify }}
+        <div data-nosnippet data-protected-html="{{ $content.Content | base64Encode }}"></div>
       {{ end }}
     </div>
     {{ partial "cv-export.html" . }}

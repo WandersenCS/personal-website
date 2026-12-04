@@ -1,9 +1,17 @@
+{{ $network := lower .network }}
+{{ $url := lower (.url | default "") }}
+{{ $contactLabel := "" }}
+{{ if hasPrefix $url "mailto:" }}
+  {{ $contactLabel = "Email" }}
+{{ else if and (eq $network "linkedin") (hasPrefix $url "https://") }}
+  {{ $contactLabel = "LinkedIn" }}
+{{ end }}
 <!-- prettier-ignore -->
-{{ if .url }}<a href="{{ .url }}" target="_blank" rel="noreferrer me">{{ end }}
+{{ if $contactLabel }}<a href="#" data-contact="{{ .url | base64Encode }}" aria-label="{{ $contactLabel }}" target="_blank" rel="noreferrer me">{{ else if .url }}<a href="{{ .url }}" target="_blank" rel="noreferrer me">{{ end }}
 
 <div class="jr-basics__profile-item">
   <div class="jr-basics__profile-icon">
-    {{ if eq (lower .network) "mail" }}
+    {{ if eq $network "mail" }}
       <svg
         width="24"
         height="24"
@@ -18,10 +26,10 @@
         <path d="M4 6h16v12H4z" />
         <path d="m4 7 8 6 8-6" />
       </svg>
-    {{ else if eq (lower .network) "linkedin" }}
+    {{ else if eq $network "linkedin" }}
       {{ partial "icons/tabler-icon.html" "outline/brand-linkedin" }}
     {{ else }}
-      {{ $path := printf "simple-icons/%s.svg" (lower .network) }}
+      {{ $path := printf "simple-icons/%s.svg" $network }}
       {{ with resources.Get $path }}
         {{ .Content | safeHTML }}
       {{ end }}
@@ -29,7 +37,11 @@
   </div>
 
   {{ if .username }}
-    <div class="jr-basics__profile-username">{{ .username }}</div>
+    {{ if $contactLabel }}
+      <div class="jr-basics__profile-username" data-nosnippet data-protected-text="{{ .username | base64Encode }}"></div>
+    {{ else }}
+      <div class="jr-basics__profile-username">{{ .username }}</div>
+    {{ end }}
   {{ end }}
 </div>
 
