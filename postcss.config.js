@@ -6,7 +6,8 @@ const postcssNesting = require("postcss-nesting");
 const postcssCustomMedia = require("postcss-custom-media");
 const postcssPresetEnv = require("postcss-preset-env");
 const cssnano = require("cssnano");
-const purgeCSSPlugin = require("@fullhuman/postcss-purgecss").default;
+const purgeCSS = require("@fullhuman/postcss-purgecss");
+const purgeCSSPlugin = purgeCSS.purgeCSSPlugin ?? purgeCSS;
 
 module.exports = {
   plugins: [
@@ -49,6 +50,11 @@ module.exports = {
               return els.tags.concat(els.classes, els.ids);
             },
             safelist: [
+              // CV markup is decoded in the browser, after Hugo collects build stats.
+              /^jr(?:__|-)/,
+              "blockquote",
+              "post-heading__anchor",
+              "strong",
               "data-theme",
               "themed-select",
               "themed-select__button",
